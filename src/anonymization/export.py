@@ -30,13 +30,14 @@ def _export_one_image(
     item: ExportMapping,
     rectangles: list[dict] | None,
 ) -> None:
-    with Image.open(item.source_path) as image:
-        image = ImageOps.exif_transpose(image)
+    with Image.open(item.source_path) as source_image:
+        source_format = source_image.format
+        image = ImageOps.exif_transpose(source_image)
         image.load()
 
         image_rectangles = rectangles_for_source(rectangles, item.source_path)
         anonymized = apply_black_rectangles(image, image_rectangles)
-        output_format = safe_output_format(item.source_path, image.format)
+        output_format = safe_output_format(item.output_path, source_format)
 
         save_without_metadata(
             anonymized,

@@ -5,6 +5,9 @@ from pathlib import Path
 from PIL import Image
 
 
+JPEG_SAFE_MODES = frozenset({"L", "RGB", "CMYK"})
+
+
 def safe_output_format(
     source: Path,
     image_format: str | None,
@@ -23,15 +26,38 @@ def safe_output_format(
     return image_format
 
 
+def _pixel_only_copy(
+    image: Image.Image,
+    image_format: str | None,
+) -> Image.Image:
+    """Copy image pixels while excluding source metadata from later saving."""
+    if image.mode == "P" and "transparency" in image.info:
+        clean_image = image.convert("RGBA")
+    else:
+        clean_image = image.copy()
+
+    clean_image.info.clear()
+
+    if image_format == "JPEG" and clean_image.mode not in JPEG_SAFE_MODES:
+        clean_image = clean_image.convert("RGB")
+        clean_image.info.clear()
+
+    if image_format == "PNG" and clean_image.mode == "CMYK":
+        clean_image = clean_image.convert("RGB")
+        clean_image.info.clear()
+
+    return clean_image
+
+
 def save_without_metadata(
     image: Image.Image,
     destination: Path,
     image_format: str | None,
 ) -> None:
+    """Save image pixels without carrying identifying source metadata."""
     destination.parent.mkdir(parents=True, exist_ok=True)
 
-    clean_image = image.convert("RGB")
-
+    clean_image = _pixel_only_copy(image, image_format)
     save_kwargs: dict = {}
 
     if image_format == "JPEG":

@@ -1,6 +1,10 @@
+from __future__ import annotations
+
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
+
+from src.anonymization.image_writer import safe_output_format, save_without_metadata
 
 
 def inspect_image_metadata(image_path: str | Path) -> dict[str, str]:
@@ -43,17 +47,22 @@ def preview_anonymized_metadata(image_path: str | Path) -> dict[str, str]:
 
 
 def remove_image_metadata(input_path: str | Path, output_path: str | Path) -> Path:
+    """Write a metadata-free copy while preserving supported native pixel depth."""
     source = Path(input_path)
     destination = Path(output_path)
 
     if not source.exists():
         raise FileNotFoundError(f"Image not found: {source}")
 
-    destination.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(source) as source_image:
+        source_format = source_image.format
+        clean_pixels = ImageOps.exif_transpose(source_image)
+        clean_pixels.load()
 
-    with Image.open(source) as image:
-        clean_image = Image.new(image.mode, image.size)
-        clean_image.putdata(list(image.getdata()))
-        clean_image.save(destination, format=image.format)
+        save_without_metadata(
+            clean_pixels,
+            destination,
+            safe_output_format(destination, source_format),
+        )
 
     return destination

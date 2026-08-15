@@ -1,6 +1,11 @@
-﻿# -*- mode: python ; coding: utf-8 -*-
+# -*- mode: python ; coding: utf-8 -*-
+
+from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_submodules
+
+
+project_root = Path.cwd()
 
 hiddenimports = (
     collect_submodules("fastapi")
@@ -12,9 +17,12 @@ hiddenimports = (
 
 a = Analysis(
     ["scripts/run_api.py"],
-    pathex=[],
+    pathex=[str(project_root)],
     binaries=[],
-    datas=[],
+    datas=[
+        ("assets/icons/clinical_image_anonymizer.ico", "assets/icons"),
+        ("version_info.txt", "."),
+    ],
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
@@ -46,4 +54,5 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon="assets/icons/clinical_image_anonymizer.ico",
+    version="version_info.txt",
 )

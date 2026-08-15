@@ -4,6 +4,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from src.common.image_display import image_to_display_rgb
+
 
 DEFAULT_CENSOR_COLOR = (0, 0, 0)
 DEFAULT_OVERLAY_COLOR = (255, 0, 0)
@@ -12,13 +14,14 @@ DEFAULT_GRID_LABEL_COLOR = (255, 255, 255)
 
 
 def load_preview_image(file_path: str | Path | None) -> Image.Image | None:
+    """Load an image as an RGB preview without clipping 16-bit intensities."""
     if file_path is None:
         return None
 
     with Image.open(file_path) as image:
-        image = ImageOps.exif_transpose(image)
-        image.load()
-        return image.convert("RGB")
+        oriented_image = ImageOps.exif_transpose(image)
+        oriented_image.load()
+        return image_to_display_rgb(oriented_image)
 
 
 def _valid_grid_size(grid_size: int | float | None) -> int:

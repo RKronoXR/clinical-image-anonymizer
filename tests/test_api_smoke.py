@@ -11,6 +11,37 @@ def _create_test_image(path: Path) -> None:
     image.save(path)
 
 
+def test_api_root_redirects_to_documentation() -> None:
+    client = TestClient(create_app())
+
+    response = client.get("/", follow_redirects=False)
+
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
+
+
+def test_api_documentation_pages_use_project_favicon() -> None:
+    client = TestClient(create_app())
+
+    swagger_response = client.get("/docs")
+    redoc_response = client.get("/redoc")
+
+    assert swagger_response.status_code == 200
+    assert redoc_response.status_code == 200
+    assert 'href="/favicon.ico"' in swagger_response.text
+    assert 'href="/favicon.ico"' in redoc_response.text
+
+
+def test_api_favicon_is_served() -> None:
+    client = TestClient(create_app())
+
+    response = client.get("/favicon.ico")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/x-icon"
+    assert response.content.startswith(b"\x00\x00\x01\x00")
+
+
 def test_api_health() -> None:
     client = TestClient(create_app())
 
