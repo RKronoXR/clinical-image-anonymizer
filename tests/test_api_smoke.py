@@ -32,7 +32,7 @@ def test_api_version() -> None:
     payload = response.json()
 
     assert payload["name"] == "Clinical Image Anonymizer"
-    assert payload["version"] == "1.0.0"
+    assert payload["version"] == "1.0.1"
     assert payload["author"] == "Ricardo Eugenio Gonzalez Valenzuela"
     assert payload["organization"] == "ACTA AI Lab"
     assert payload["repository"] == "https://github.com/RKronoXR/clinical-image-anonymizer"
