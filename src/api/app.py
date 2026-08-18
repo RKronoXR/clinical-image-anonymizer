@@ -9,7 +9,7 @@ def create_app() -> FastAPI:
     """Create the FastAPI application."""
     app = FastAPI(
         title="Clinical Image Anonymizer API",
-        version="1.0.0",
+        version="1.0.1",
         description=(
             "Local-first REST API for clinical image anonymization. "
             "Research prototype, not for diagnosis or clinical decision-making."
