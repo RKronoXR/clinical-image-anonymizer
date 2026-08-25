@@ -79,11 +79,11 @@ def build_app() -> gr.Blocks:
     """Build the local Gradio interface."""
     ensure_standard_streams()
 
-    with gr.Blocks(title=APP_TITLE, css=_load_app_css()) as demo:
+    with gr.Blocks(title=APP_TITLE) as demo:
         gr.Markdown(f"# {APP_TITLE}", elem_classes=["cia-title"])
 
         with gr.Group(visible=True) as about_group:
-            gr.HTML(build_about_html())
+            gr.HTML(build_about_html(), padding=True)
 
         build_main_layout(about_group=about_group)
 
@@ -103,6 +103,7 @@ def main() -> None:
         server_port=SERVER_PORT,
         favicon_path=str(resource_path("assets/icons/clinical_image_anonymizer.ico")),
         inbrowser=True,
+        css=_load_app_css(),
     )
 
 

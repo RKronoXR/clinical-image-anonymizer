@@ -53,6 +53,7 @@ def build_image_viewer_panel(
                 with gr.Row(equal_height=True):
                     gr.HTML(
                         "<div class='cia-inline-grid-label'>Grid square size in pixels</div>",
+                        padding=True,
                     )
 
                     grid_size_input = gr.Number(
@@ -66,6 +67,7 @@ def build_image_viewer_panel(
 
                     gr.HTML(
                         "<div class='cia-inline-grid-label'>Grid number size</div>",
+                        padding=True,
                     )
 
                     grid_label_size_input = gr.Number(

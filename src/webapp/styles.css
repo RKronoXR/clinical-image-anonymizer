@@ -5,7 +5,7 @@
     --cia-primary: #7c3aed;
     --cia-primary-hover: #6d28d9;
 
-    --cia-top-panel-height: 860px;
+    --cia-top-panel-height: 930px;
     --cia-bottom-panel-height: 700px;
     --cia-json-height: 500px;
     --cia-json-inner-offset: 40px;
@@ -100,9 +100,16 @@
     height: var(--cia-top-panel-height) !important;
 }
 
-.cia-top-panel > div,
-.cia-tight-card > div {
+.cia-top-panel > div {
     overflow: hidden !important;
+}
+
+.cia-tight-card {
+    min-height: 138px !important;
+}
+
+.cia-tight-card > div {
+    overflow: visible !important;
 }
 
 .cia-tight-card,

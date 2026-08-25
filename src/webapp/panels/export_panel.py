@@ -52,6 +52,7 @@ def build_export_panel() -> dict[str, Any]:
                     <strong>✓ Ready to export</strong>
                 </div>
                 """,
+                padding=True,
             )
 
     return {
