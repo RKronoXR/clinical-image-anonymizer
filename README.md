@@ -16,7 +16,7 @@ This project is developed as part of ACTA AI Lab.
 
 ## Status
 
-Current target release: **v1.0.0**
+Current target release: **v1.0.2**
 
 Supported in this version:
 
@@ -30,7 +30,7 @@ Supported in this version:
 - Mapping CSV generation.
 - Metadata inspection and anonymized metadata preview.
 
-Not supported in v1.0.0:
+Not supported in v1.0.2:
 
 - 3D image volumes.
 - Automatic OCR-based identifier detection.
@@ -96,7 +96,7 @@ The REST API can technically be exposed on a local network, but this is experime
 Install the Windows application using the installer:
 
 ```text
-ClinicalImageAnonymizerSetup_v1.0.0.exe
+ClinicalImageAnonymizerSetup_v1.0.2.exe
 ```
 
 Then open:
@@ -364,7 +364,7 @@ If you use Clinical Image Anonymizer for research, teaching, datasets, reports, 
 
 Recommended acknowledgement:
 
-> This work used Clinical Image Anonymizer v1.0.0, developed by Ricardo Eugenio Gonzalez Valenzuela at ACTA AI Lab, for local-first clinical image anonymization.
+> This work used Clinical Image Anonymizer v1.0.2, developed by Ricardo Eugenio Gonzalez Valenzuela at ACTA AI Lab, for local-first clinical image anonymization.
 
 Citation metadata is available in [`CITATION.cff`](CITATION.cff).
 

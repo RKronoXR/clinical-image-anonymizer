@@ -13,7 +13,7 @@ from src.api.services import anonymize_batch
 
 API_SERVICE_NAME = "clinical-image-anonymizer-api"
 APP_NAME = "Clinical Image Anonymizer"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 APP_AUTHOR = "Ricardo Eugenio Gonzalez Valenzuela"
 APP_ORGANIZATION = "ACTA AI Lab"
 APP_REPOSITORY = "https://github.com/RKronoXR/clinical-image-anonymizer"

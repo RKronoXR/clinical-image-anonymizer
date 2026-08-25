@@ -1,5 +1,5 @@
 #define AppName "Clinical Image Anonymizer"
-#define AppVersion "1.0.1"
+#define AppVersion "1.0.2"
 #define AppPublisher "ACTA AI Lab"
 #define AppExeName "Clinical Image Anonymizer.exe"
 #define CliExeName "clinical-image-anonymizer.exe"
@@ -15,7 +15,7 @@ AppUpdatesURL=https://github.com/RKronoXR/clinical-image-anonymizer/releases
 DefaultDirName={autopf}\Clinical Image Anonymizer
 DefaultGroupName=Clinical Image Anonymizer
 OutputDir=..\dist\installer
-OutputBaseFilename=ClinicalImageAnonymizerSetup_v1.0.1
+OutputBaseFilename=ClinicalImageAnonymizerSetup_v1.0.2
 SetupIconFile=..\assets\icons\clinical_image_anonymizer.ico
 Compression=lzma
 SolidCompression=yes

@@ -13,7 +13,7 @@ from src.webapp.layout import build_main_layout
 
 
 APP_TITLE = "Clinical Image Anonymizer"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 APP_AUTHOR = "Ricardo Eugenio Gonzalez Valenzuela"
 APP_ORGANIZATION = "ACTA AI Lab"
 APP_REPOSITORY = "https://github.com/RKronoXR/clinical-image-anonymizer"
@@ -64,7 +64,7 @@ def build_about_html() -> str:
     <div class="cia-about-card">
         <h3>About</h3>
         <p><strong>Clinical Image Anonymizer</strong></p>
-        <p><strong>Version:</strong> 1.0.1</p>
+        <p><strong>Version:</strong> 1.0.2</p>
         <p><strong>Author:</strong> {APP_AUTHOR}</p>
         <p><strong>Organization:</strong> {APP_ORGANIZATION}</p>
         <p><strong>Repository:</strong> <a href="{APP_REPOSITORY}" target="_blank">{APP_REPOSITORY}</a></p>
