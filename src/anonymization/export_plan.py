@@ -25,10 +25,7 @@ def build_export_plan(
     paths = [Path(path) for path in image_paths]
 
     if randomize:
-        paths = paths.copy()
         random.shuffle(paths)
-    else:
-        paths = sorted(paths)
 
     output = Path(output_dir)
     root = Path(input_root).resolve() if input_root else None
