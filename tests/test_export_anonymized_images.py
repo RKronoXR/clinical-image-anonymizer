@@ -160,3 +160,28 @@ def test_export_applies_rectangles_by_filename_and_all_images(tmp_path: Path) ->
     with Image.open(output_dir / "Anon_0002.png") as img2:
         assert img2.convert("RGB").getpixel((12, 12)) == (255, 255, 255)
         assert img2.convert("RGB").getpixel((22, 22)) == (0, 0, 0)
+
+
+
+def test_build_export_plan_preserves_input_order_when_not_randomized(
+    tmp_path: Path,
+) -> None:
+    selected_paths = [
+        tmp_path / "z_last.png",
+        tmp_path / "a_first.png",
+    ]
+
+    plan = build_export_plan(
+        selected_paths,
+        output_dir=tmp_path / "output",
+        randomize=False,
+    )
+
+    assert [item.original_name for item in plan] == [
+        "z_last.png",
+        "a_first.png",
+    ]
+    assert [item.new_name for item in plan] == [
+        "0001.png",
+        "0002.png",
+    ]

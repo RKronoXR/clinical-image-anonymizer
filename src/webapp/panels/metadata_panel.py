@@ -14,6 +14,7 @@ def build_metadata_panel() -> dict[str, Any]:
             label="Current image metadata",
             visible=False,
             elem_classes=["cia-card", "cia-bottom-panel"],
+            padding=True,
         )
 
     return {

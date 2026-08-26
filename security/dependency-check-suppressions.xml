@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd
+                                  https://dependency-check.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
+
+    <suppress>
+        <notes><![CDATA[
+        CVE-2024-1540 concerns Gradio's upstream GitHub Actions CI workflow.
+        The advisory was withdrawn and affects Gradio versions below 4.18.0.
+        This project uses Gradio 6.26.0 and does not include that upstream workflow.
+        ]]></notes>
+        <packageUrl>pkg:pypi/gradio@6.26.0</packageUrl>
+        <cve>CVE-2024-1540</cve>
+    </suppress>
+
+    <suppress>
+        <notes><![CDATA[
+        OWASP incorrectly maps the distinct gradio-client package to the
+        gradio_project:gradio product CPE. Python-native PyPI and OSV audits
+        are required to pass before this suppression is applied.
+        ]]></notes>
+        <packageUrl>pkg:pypi/gradio-client@2.6.1</packageUrl>
+        <cpe>cpe:/a:gradio_project:gradio</cpe>
+    </suppress>
+
+    <suppress>
+        <notes><![CDATA[
+        OWASP incorrectly maps the distinct hf-gradio package to the
+        gradio_project:gradio product CPE. Python-native PyPI and OSV audits
+        are required to pass before this suppression is applied.
+        ]]></notes>
+        <packageUrl>pkg:pypi/hf-gradio@0.4.1</packageUrl>
+        <cpe>cpe:/a:gradio_project:gradio</cpe>
+    </suppress>
+
+</suppressions>

@@ -5,14 +5,13 @@ anyio==4.14.1
 brotli==1.2.0
 certifi==2026.6.17
 click==8.4.2
--e git+https://github.com/RKronoXR/clinical-image-anonymizer.git@251bd302c3a4cd52fadb0347f8f489a1fe3d6f80#egg=clinical_image_anonymizer
 colorama==0.4.6
 fastapi==0.138.2
 ffmpy==1.0.0
 filelock==3.29.4
 fsspec==2026.6.0
-gradio==5.50.0
-gradio_client==1.14.0
+gradio==6.26.0
+gradio_client==2.6.1
 groovy==0.1.2
 h11==0.16.0
 hf-xet==1.5.1
@@ -31,7 +30,7 @@ orjson==3.11.9
 packaging==26.2
 pandas==2.3.3
 piexif==1.1.3
-pillow==11.3.0
+pillow==12.3.0
 pluggy==1.6.0
 pydantic==2.12.3
 pydantic_core==2.41.4
@@ -48,7 +47,7 @@ safehttpx==0.1.7
 semantic-version==2.10.0
 shellingham==1.5.4
 six==1.17.0
-starlette==0.52.1
+starlette==1.6.0
 tifffile==2026.6.1
 tomlkit==0.13.3
 tqdm==4.68.3

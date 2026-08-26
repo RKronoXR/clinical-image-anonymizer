@@ -1,6 +1,6 @@
 [project]
 name = "clinical-image-anonymizer"
-version = "1.0.1"
+version = "1.0.2"
 description = "Local-first clinical image anonymization tool."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -10,13 +10,13 @@ authors = [
 ]
 
 dependencies = [
-    "gradio>=5.0,<6.0",
+    "gradio>=6.26.0,<7.0",
     "fastapi>=0.110,<1.0",
     "uvicorn>=0.29,<1.0",
     "python-multipart>=0.0.9,<1.0",
     "opencv-python>=4.10,<5.0",
     "numpy>=2.0,<3.0",
-    "pillow>=10.0,<12.0",
+    "pillow>=12.3.0,<13.0",
     "tifffile>=2024.0",
     "piexif>=1.1,<2.0",
     "pydantic>=2.0,<3.0",
